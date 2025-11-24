@@ -1,0 +1,247 @@
+%=============================================================================
+% Template de Relatório - Departamento de Informática PUC-Rio
+% Arquivo principal: main.tex
+% Autor: Template DI PUC-Rio
+% Data: Novembro 2025
+%=============================================================================
+
+\documentclass[10pt]{article}
+\usepackage[portuguese]{babel}
+
+%=============================================================================
+% PREÂMBULO - CONFIGURAÇÕES E PACOTES
+%=============================================================================
+
+\title{TÍTULO DO RELATÓRIO}
+% --- Codificação e idioma ---
+\usepackage[utf8]{inputenc}     % Codificação UTF-8 para caracteres especiais
+
+% --- Pacotes matemáticos ---
+\usepackage{amsmath}            % Comandos adicionais para matemática
+\usepackage{amssymb}            % Símbolos matemáticos
+\usepackage{commath}            % Suporte adicional para tipografia matemática
+\usepackage{cancel}             % Riscar fórmulas matemáticas
+
+% --- Pacotes para figuras e tabelas ---
+\usepackage{graphicx}           % Inclusão de imagens
+\usepackage{color}              % Coloração de texto
+\usepackage{subfigure}          % Gerenciamento de múltiplas figuras
+\usepackage{float}              % Controle de posicionamento [H] para figuras
+\usepackage{capt-of}            % Comando \captionof para legendas fora de floats
+\usepackage{sidecap}            % Ambientes SCfigure e SCtable para legendas laterais
+    \sidecaptionvpos{figure}{c} % Alinhamento vertical das legendas laterais
+\usepackage{caption}            % Personalização de legendas em ambientes flutuantes
+
+% --- Formatação e layout ---
+\usepackage{anysize}            % Configuração de margens do documento
+\marginsize{2cm}{2cm}{2cm}{2cm} % Margens: esquerda, direita, superior, inferior
+\usepackage{appendix}           % Controle adicional de apêndices
+\usepackage{longtable}          % Tabelas que quebram páginas
+\usepackage{booktabs}           % Linhas profissionais em tabelas
+
+% --- Hyperlinks e referências ---
+\usepackage[colorlinks=true,plainpages=true,citecolor=blue,linkcolor=blue]{hyperref}
+
+%=============================================================================
+% CONFIGURAÇÃO DE CABEÇALHO E RODAPÉ
+%=============================================================================
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Departamento de Informática}
+\fancyhead[R]{\footnotesize PUC-Rio}
+\fancyfoot[R]{\footnotesize CÓDIGO DA DISCIPLINA}
+\fancyfoot[C]{\thepage}                                              % Número da página (centro)
+\fancyfoot[L]{\footnotesize Pós Graduação - Mestrado em Informática} % Programa (esquerda)
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{firststyle}
+{
+   \fancyhf{}
+}
+
+%=============================================================================
+% CONFIGURAÇÃO PARA CÓDIGO FONTE
+%=============================================================================
+
+\usepackage{listings}                  % Inclusão de código fonte
+\definecolor{dkgreen}{rgb}{0,0.6,0}    % Cor verde escura para strings
+\definecolor{gray}{rgb}{0.5,0.5,0.5}   % Cor cinza para números de linha
+
+% Configuração padrão para código Matlab
+\lstset{language=Matlab,
+   keywords={break,case,catch,continue,else,elseif,end,for,function,
+      global,if,otherwise,persistent,return,switch,try,while},
+   basicstyle=\ttfamily,
+   keywordstyle=\color{blue},
+   commentstyle=\color{red},
+   stringstyle=\color{dkgreen},
+   numbers=left,
+   numberstyle=\tiny\color{gray},
+   stepnumber=1,
+   numbersep=10pt,
+   backgroundcolor=\color{white},
+   tabsize=4,
+   showspaces=false,
+   showstringspaces=false}
+
+%=============================================================================
+% CONFIGURAÇÃO DE BIBLIOGRAFIA
+%=============================================================================
+
+\usepackage[natbib=true,style=numeric,sorting=none]{biblatex}
+\addbibresource{bib/references.bib}    % Arquivo de referências bibliográficas
+\DefineBibliographyStrings{portuguese}{%
+  bibliography = {Referências},
+}
+
+%=============================================================================
+% FIM DO PREÂMBULO
+%=============================================================================
+
+\begin{document}
+
+%=============================================================================
+% PÁGINA DE TÍTULO
+%=============================================================================
+
+\thispagestyle{firststyle}
+\begin{center}
+  \begin{minipage}{0.48\textwidth} \begin{flushleft}
+    \includegraphics[scale = 0.75]{images/di.png}
+  \end{flushleft}\end{minipage}
+  \begin{minipage}{0.48\textwidth} \begin{flushright}
+    \includegraphics[scale = 0.4]{images/puc.png}
+  \end{flushright}\end{minipage}
+
+  \vspace*{1.5cm}
+
+  \textsc{\LARGE Departamento de Informática}\\[1.5cm]
+  \textsc{\LARGE CÓDIGO E NOME DA DISCIPLINA}\\[1.5cm]
+
+  \vspace{0.5cm}
+
+  \vspace*{1cm}
+
+  { \huge \bfseries TÍTULO DO RELATÓRIO}\\[0.4cm]
+  \vspace*{1cm}
+  { \large
+  \vspace*{0.2cm}
+    NOME DO AUTOR 1 \\ email1@inf.puc-rio.br \\[0.2cm]
+    \vspace*{0.2cm}
+    NOME DO AUTOR 2 \\ email2@inf.puc-rio.br \\[0.2cm]
+    % Adicione mais autores conforme necessário
+
+    \vspace*{0.9cm}
+    \emph{Professor:} \\
+      NOME DO PROFESSOR
+  }
+
+
+  \vspace{2cm}
+  \begin{center}
+    {Rio de Janeiro \\
+    MÊS DE ANO}
+  \end{center}
+
+\end{center}
+
+\newpage
+
+%=============================================================================
+% CONTEÚDO DO DOCUMENTO
+%=============================================================================
+
+\newpage
+
+\section{Introdução}
+
+Escreva aqui a introdução do seu relatório. Esta seção deve apresentar o contexto do trabalho, a motivação e os objetivos.
+
+\subsection{Contextualização}
+
+Descreva aqui o contexto teórico e prático do trabalho realizado. Apresente os conceitos fundamentais necessários para compreensão do relatório.
+
+\subsection{Objetivos}
+
+Apresente aqui os objetivos do trabalho, tanto o objetivo geral quanto os objetivos específicos.
+
+% -----------------------------------------------------------------------------
+% EXEMPLO: Como incluir uma figura
+% -----------------------------------------------------------------------------
+% \begin{figure}[!h]
+%   \centering
+%   \caption{Título da figura}
+%   \includegraphics[width=0.6\hsize]{images/exemplo.png}
+%   \label{fig:exemplo}
+% \end{figure}
+
+\subsection{Metodologia}
+
+Descreva aqui a metodologia utilizada no desenvolvimento do trabalho, incluindo ferramentas, técnicas e procedimentos adotados.
+
+\section{Resultados}
+
+Apresente aqui os resultados obtidos no desenvolvimento do trabalho. Esta seção deve ser organizada de forma clara e objetiva, apresentando dados, análises e interpretações.
+
+\subsection{Resultado 1}
+
+Descreva aqui o primeiro resultado ou experimento realizado. Inclua análises, interpretações e discussões relevantes.
+
+% -----------------------------------------------------------------------------
+% EXEMPLO: Tabela e figura lado a lado
+% -----------------------------------------------------------------------------
+% \begin{table}[!h]
+%   \centering
+%   \begin{minipage}[!t]{0.5\textwidth}
+%     \centering
+%     \caption{Exemplo de Tabela}
+%     \begin{tabular}{lc}
+%       \toprule
+%       \textbf{Parâmetro} & \textbf{Valor} \\
+%       \midrule
+%       Item 1 & Valor 1 \\
+%       Item 2 & Valor 2 \\
+%       Item 3 & Valor 3 \\
+%       \bottomrule
+%     \end{tabular}
+%   \end{minipage}%
+%   \begin{minipage}[!t]{0.5\textwidth}
+%     \centering
+%     \includegraphics[width=\textwidth]{images/exemplo.png}
+%     \captionof{figure}{Exemplo de Gráfico}
+%   \end{minipage}
+% \end{table}
+
+\subsection{Resultado 2}
+
+Descreva aqui o segundo resultado ou experimento realizado.
+
+\section{Discussão}
+
+Apresente aqui a discussão dos resultados obtidos, fazendo análises críticas, comparações e interpretações dos dados apresentados na seção anterior.
+
+\section{Conclusão}
+
+Apresente aqui as conclusões do trabalho, destacando os principais achados, contribuições e limitações identificadas.
+
+\subsection{Trabalhos Futuros}
+
+Descreva aqui sugestões para trabalhos futuros e possíveis extensões da pesquisa realizada.
+
+%=============================================================================
+% REFERÊNCIAS BIBLIOGRÁFICAS
+%=============================================================================
+%
+% INSTRUÇÕES:
+% - Use o BibLaTeX para gerenciar as referências automaticamente
+% - Adicione suas referências no arquivo bib/references.bib
+% - Exemplo de citação no texto: \cite{chave_da_referencia}
+% - Para múltiplas citações: \cite{ref1,ref2,ref3}
+%
+
+\section{Referências}
+
+\printbibliography
+
+\end{document}
